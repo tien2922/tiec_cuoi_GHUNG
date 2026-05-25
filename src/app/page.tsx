@@ -92,7 +92,7 @@ export default function HomePage() {
       {/* ── Footer ───────────────────────────────────────── */}
       <footer className="px-6 py-8 text-center text-sm text-muted-foreground border-t border-border">
         © {new Date().getFullYear()} Wedding Manager · Built with{" "}
-        <Heart className="inline w-4 h-4 text-primary align-text-bottom" />
+        <span className="font-semibold text-primary">Phan Gia Hưng</span>
       </footer>
     </div>
   );
