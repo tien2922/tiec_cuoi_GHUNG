@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { Heart, Mail, Lock, User, Loader2 } from "lucide-react";
+import { Heart, Mail, Lock, User, Loader2, ArrowLeft } from "lucide-react";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -43,6 +43,12 @@ export default function SignUpPage() {
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-background to-primary/5 -z-10" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl -z-10" />
+
+      {/* Back to home */}
+      <Link href="/" className="absolute top-6 left-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <ArrowLeft className="w-4 h-4" />
+        Về trang chủ
+      </Link>
 
       <div className="w-full max-w-md">
         {/* Logo */}
