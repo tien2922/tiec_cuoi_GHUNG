@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
 /* ── Custom Theme ─────────────────────────────────────────── */
@@ -15,41 +16,48 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
-  --font-sans: var(--font-geist-sans);
+  --color-cream: var(--cream);
+  --color-warm-brown: var(--warm-brown);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 :root {
-  --background: #faf9f7;
-  --foreground: #1a1a2e;
+  --background: #faf8f4;
+  --foreground: #2c2420;
   --primary: #b8860b;
   --primary-foreground: #ffffff;
   --muted: #f0ebe3;
-  --muted-foreground: #6b6b7b;
-  --accent: #d4a853;
-  --accent-foreground: #1a1a2e;
+  --muted-foreground: #7a7068;
+  --accent: #c9a96e;
+  --accent-foreground: #2c2420;
   --card: #ffffff;
-  --card-foreground: #1a1a2e;
-  --border: #e5e0d8;
+  --card-foreground: #2c2420;
+  --border: #e8e0d4;
   --ring: #b8860b;
   --destructive: #dc2626;
+  --cream: #f5f0e8;
+  --warm-brown: #8b7355;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0f0f1a;
+    --background: #1a1510;
     --foreground: #f0ebe3;
-    --primary: #d4a853;
-    --primary-foreground: #0f0f1a;
-    --muted: #1a1a2e;
+    --primary: #c9a96e;
+    --primary-foreground: #1a1510;
+    --muted: #2c2420;
     --muted-foreground: #9ca3af;
     --accent: #b8860b;
     --accent-foreground: #f0ebe3;
-    --card: #16162a;
+    --card: #231e18;
     --card-foreground: #f0ebe3;
-    --border: #2a2a40;
-    --ring: #d4a853;
+    --border: #3d342a;
+    --ring: #c9a96e;
     --destructive: #ef4444;
+    --cream: #2c2420;
+    --warm-brown: #a89078;
   }
 }
 
@@ -57,7 +65,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -76,4 +84,39 @@ html {
 *:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* ── Circular spinning text ───────────────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* ── Fade-in on scroll ────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+/* ── Elegant separator ────────────────────────────────────── */
+.ornament::before {
+  content: "✦";
+  display: block;
+  font-size: 1rem;
+  color: var(--primary);
+  letter-spacing: 0.5em;
 }
