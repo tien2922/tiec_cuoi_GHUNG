@@ -11,10 +11,6 @@ import {
   LogOut,
   Menu,
   X,
-  DollarSign,
-  Clock,
-  QrCode,
-  Building2,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -22,10 +18,6 @@ const navItems = [
   { href: "/couple/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/couple/guests", label: "Khách mời", icon: Users },
   { href: "/couple/tables", label: "Bàn tiệc", icon: Armchair },
-  { href: "/couple/budget", label: "Ngân sách", icon: DollarSign },
-  { href: "/couple/timeline", label: "Lịch trình", icon: Clock },
-  { href: "/couple/checkin", label: "Check-in QR", icon: QrCode },
-  { href: "/couple/vendors", label: "Đối tác", icon: Building2 },
 ];
 
 export default function CoupleLayout({
@@ -45,7 +37,6 @@ export default function CoupleLayout({
 
   return (
     <div className="flex min-h-screen bg-background">
-      {/* ── Mobile overlay ──────────────────────────────── */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/40 z-40 lg:hidden"
@@ -53,13 +44,11 @@ export default function CoupleLayout({
         />
       )}
 
-      {/* ── Sidebar ─────────────────────────────────────── */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 flex flex-col bg-card border-r border-border transform transition-transform duration-200 lg:translate-x-0 lg:static ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Brand */}
         <div className="flex items-center gap-3 px-6 py-5 border-b border-border">
           <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-accent/10">
             <Heart className="w-5 h-5 text-accent" />
@@ -75,7 +64,6 @@ export default function CoupleLayout({
           </button>
         </div>
 
-        {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = pathname === href;
@@ -97,7 +85,6 @@ export default function CoupleLayout({
           })}
         </nav>
 
-        {/* Sign out */}
         <div className="px-3 py-4 border-t border-border">
           <button
             onClick={handleSignOut}
@@ -109,9 +96,7 @@ export default function CoupleLayout({
         </div>
       </aside>
 
-      {/* ── Main content ────────────────────────────────── */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Mobile header */}
         <header className="flex items-center gap-4 px-4 py-3 border-b border-border lg:hidden">
           <button
             onClick={() => setSidebarOpen(true)}
@@ -121,7 +106,6 @@ export default function CoupleLayout({
           </button>
           <span className="font-serif font-semibold">Tiệc cưới</span>
         </header>
-
         <main className="flex-1 p-6 lg:p-8">{children}</main>
       </div>
     </div>
