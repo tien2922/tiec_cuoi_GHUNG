@@ -11,6 +11,10 @@ import {
   LogOut,
   Menu,
   X,
+  DollarSign,
+  Clock,
+  QrCode,
+  Building2,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -18,6 +22,10 @@ const navItems = [
   { href: "/couple/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/couple/guests", label: "Khách mời", icon: Users },
   { href: "/couple/tables", label: "Bàn tiệc", icon: Armchair },
+  { href: "/couple/budget", label: "Ngân sách", icon: DollarSign },
+  { href: "/couple/timeline", label: "Lịch trình", icon: Clock },
+  { href: "/couple/checkin", label: "Check-in QR", icon: QrCode },
+  { href: "/couple/vendors", label: "Đối tác", icon: Building2 },
 ];
 
 export default function CoupleLayout({
@@ -56,8 +64,8 @@ export default function CoupleLayout({
           <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-accent/10">
             <Heart className="w-5 h-5 text-accent" />
           </div>
-          <span className="font-bold text-lg tracking-tight">
-            Tiệc cưới của tôi
+          <span className="font-serif font-bold text-lg tracking-tight">
+            Tiệc cưới
           </span>
           <button
             className="ml-auto lg:hidden text-muted-foreground hover:text-foreground"
@@ -75,6 +83,7 @@ export default function CoupleLayout({
               <Link
                 key={label}
                 href={href}
+                onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   active
                     ? "bg-accent/10 text-accent"
@@ -110,7 +119,7 @@ export default function CoupleLayout({
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="font-semibold">Tiệc cưới của tôi</span>
+          <span className="font-serif font-semibold">Tiệc cưới</span>
         </header>
 
         <main className="flex-1 p-6 lg:p-8">{children}</main>
