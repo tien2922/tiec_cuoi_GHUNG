@@ -123,6 +123,14 @@ export default function LoginPage() {
               "Đăng nhập"
             )}
           </button>
+
+          {/* Link to signup */}
+          <p className="text-center text-sm text-muted-foreground">
+            Chưa có tài khoản?{" "}
+            <a href="/signup" className="text-primary font-medium hover:underline">
+              Đăng ký
+            </a>
+          </p>
         </form>
       </div>
     </div>

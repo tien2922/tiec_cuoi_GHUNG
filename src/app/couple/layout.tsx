@@ -17,7 +17,7 @@ import { useState } from "react";
 const navItems = [
   { href: "/couple/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/couple/guests", label: "Khách mời", icon: Users },
-  { href: "/couple/dashboard", label: "Bàn tiệc", icon: Armchair },
+  { href: "/couple/tables", label: "Bàn tiệc", icon: Armchair },
 ];
 
 export default function CoupleLayout({
